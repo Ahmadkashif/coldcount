@@ -4,7 +4,7 @@ import { pageWorkspace } from "@/server/page";
 
 export const metadata: Metadata = { title: "History" };
 
-const said: Record<string, string> = { "box.added": "added a container", "box.changed": "corrected a container", "box.decided": "recorded an officer's decision", "box.deleted": "deleted a container", "log.loaded": "loaded a probe file", "log.changed": "changed how a probe file is corrected", "log.deleted": "removed a probe file", "paper.made": "made a report", "paper.deleted": "deleted a report", "link.made": "made a link", "link.renewed": "replaced a link", "link.stopped": "switched off a link", "file.deleted": "deleted a file" };
+const said: Record<string, string> = { "box.added": "added a container", "box.changed": "corrected a container", "box.decided": "recorded an officer's decision", "box.reopened": "took back an officer's decision", "box.deleted": "deleted a container", "log.loaded": "loaded a probe file", "log.changed": "changed how a probe file is corrected", "log.deleted": "removed a probe file", "paper.made": "made a report", "paper.deleted": "deleted a report", "link.made": "made a link", "link.renewed": "replaced a link", "link.stopped": "switched off a link", "file.deleted": "deleted a file" };
 const names: Record<string, string> = { number: "number", fruit: "fruit", origin: "country", vessel: "ship", port: "port", arrive: "arrival", schedule: "schedule", ice: "ice bath readings", note: "note", decision: "decision", decision_by: "officer", decision_on: "day", decision_note: "what they said" };
 /** What a correction changed, in a few words. The full record is in the export. */
 function changed(before: string | null, after: string | null) {
