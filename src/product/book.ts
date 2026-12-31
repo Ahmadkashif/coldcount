@@ -3,7 +3,7 @@ import { correct, join } from "../engine/read.ts";
 import { findSchedule, mismatch } from "../engine/rules.ts";
 import type { Scoped } from "../server/scoped.ts";
 
-export type BoxRow = { id: string; created_at: string; updated_at: string; number: string; fruit: string; origin: string; vessel: string; port: string; arrive: string | null; schedule: string; ice: string; note: string; decision: "none" | "accepted" | "rejected"; decision_by: string; decision_on: string | null; decision_note: string };
+export type BoxRow = { id: string; created_at: string; updated_at: string; number: string; fruit: string; origin: string; vessel: string; port: string; arrive: string | null; schedule: string; ice: string; note: string; decision: "none" | "accepted" | "rejected"; decision_by: string; decision_on: string | null; decision_note: string; finished_at: string | null };
 export type LogRow = { id: string; created_at: string; box_id: string; file_id: string | null; name: string; unit: "C" | "F"; corrected: number; names: string; readings: string; skipped: string; by_name: string };
 export type PaperRow = { id: string; created_at: string; box_id: string; file_id: string; number: string; headline: string; by_name: string };
 

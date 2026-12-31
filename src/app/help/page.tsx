@@ -24,6 +24,7 @@ export default function Page() {
       <h2 id="late">The count ends after the ship docks. What can I do?</h2><p>Ask your broker or the treatment officer if the rest can be done at an approved facility. Ask early, because places fill up in season.</p>
       <h2 id="clock">The times look some hours off</h2><p>Coldcount uses the clock in the file, which is often UTC. Type the arrival time on the same clock.</p>
       <h2 id="wrong">I loaded the wrong file</h2><p>Open the container, go to &quot;Probe files&quot; and choose Remove. The count is worked out again.</p>
+      <h2 id="owner">Why can&apos;t I delete this container?</h2><p>An officer decided on it, so only an owner can delete the container, its probe files or its reports. That stays so if you take the decision back. The Workspace page shows who the owners are. An owner can make a second person an owner there, for days away.</p>
       <h2 id="link">Does the link show my notes?</h2><p>No. It shows the count, the chart and the hours. You can switch it off at any time.</p>
       <p>Something else? <Link href="/contact">Write to us</Link>.</p></div>
       <aside><nav aria-label="Common questions"><ul>{jump.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul></nav>
