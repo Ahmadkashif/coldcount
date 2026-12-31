@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-31",
+  "sources": {
+    "cfr305_6": { "name": "7 CFR 305.6, cold treatment requirements", "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-III/part-305/section-305.6", "kind": "official" },
+    "cfr2009": { "name": "7 CFR 305.16, printed January 1, 2009", "url": "https://www.govinfo.gov/content/pkg/CFR-2009-title7-vol5/pdf/CFR-2009-title7-vol5-sec305-16.pdf", "kind": "official" },
+    "manual2018": { "name": "USDA Treatment Manual, May 2018, copy kept by an inspection firm", "url": "https://cargoinspectionservice.net/wp-content/uploads/2018/07/USDA-Treatment-Manual-Cold-Treatment-of-Fruit.pdf", "kind": "copy" },
+    "carrier365": { "name": "Carrier Transicold manual T-365, section 4.8", "url": "https://www.shareddocs.com/hvac/docs/2000/Public/0F/T-365.pdf", "kind": "maker" }
+  },
+  "limits": {
+    "minProbes": { "value": 3, "source": "cfr305_6", "where": "(d)(8)", "says": "A container needs at least three pulp probes." },
+    "jumpC": { "value": 0.39, "source": "cfr305_6", "where": "(d)(9)", "says": "Pulp temperature may not vary more than 0.39 °C (0.7 °F) between two hourly readings, unless an officer can verify that the pulp stayed at or below the treatment temperature." },
+    "start": { "value": 0, "source": "cfr305_6", "where": "(d)(10)", "says": "The time begins when all probes reach the treatment temperature. Refrigeration continues until an inspector releases the fruit at the port." },
+    "gapMinutes": { "value": 60, "source": "cfr305_6", "where": "(d)(11)", "says": "Readings may not be more than 1 hour apart. A longer gap invalidates the treatment, unless an officer can verify the temperature." },
+    "officer": { "value": 0, "source": "cfr305_6", "where": "(d)(12)", "says": "A treatment is not complete until an authorized officer declares it." }
+  },
+  "schedules": [
+    { "id": "T107-a", "pests": "Mediterranean fruit fly and Natal fruit fly", "fruit": ["Apple", "Apricot", "Avocado", "Blueberry", "Cape gooseberry", "Cherry", "Citrus", "Grape", "Kiwi", "Loquat", "Nectarine", "Peach", "Pear", "Persimmon", "Plum", "Plumcot", "Pomegranate", "Quince"], "source": ["cfr2009", "manual2018"], "lines": [{ "f": 34, "c": 1.11, "days": 14 }, { "f": 35, "c": 1.67, "days": 16 }, { "f": 36, "c": 2.22, "days": 18 }] },
+    { "id": "T107-a-1", "pests": "Mediterranean fruit fly and Anastrepha fruit flies, except the Mexican fruit fly", "fruit": ["Apple", "Apricot", "Blueberry", "Cherry", "Grape", "Grapefruit", "Kiwi", "Mandarin", "Nectarine", "Orange", "Peach", "Pear", "Plum", "Pomegranate", "Quince", "Tangelo"], "source": ["cfr2009", "manual2018"], "lines": [{ "f": 34, "c": 1.11, "days": 15 }, { "f": 35, "c": 1.67, "days": 17 }] },
+    { "id": "T107-a-2", "pests": "Mediterranean fruit fly", "origin": "Australia", "fruit": ["Orange", "Tangor"], "source": ["manual2018"], "lines": [{ "f": 37.4, "c": 3.0, "days": 20 }] },
+    { "id": "T107-a-3", "pests": "Mediterranean fruit fly", "origin": "Australia", "fruit": ["Lemon"], "source": ["manual2018"], "lines": [{ "f": 35.6, "c": 2.0, "days": 16 }, { "f": 37.4, "c": 3.0, "days": 18 }] },
+    { "id": "T107-b", "pests": "Mexican fruit fly", "fruit": ["Apple", "Apricot", "Cherry", "Grapefruit", "Orange", "Mandarin", "Peach", "Persimmon", "Plum", "Pomegranate", "White zapote"], "source": ["cfr2009", "manual2018"], "lines": [{ "f": 33, "c": 0.56, "days": 18 }, { "f": 34, "c": 1.11, "days": 20 }, { "f": 35, "c": 1.67, "days": 22 }] },
+    { "id": "T107-c", "pests": "Anastrepha fruit flies, except the Mexican fruit fly", "fruit": ["Apple", "Apricot", "Carambola", "Cherry", "Grape", "Grapefruit", "Orange", "Pomegranate", "Mandarin"], "source": ["cfr2009", "manual2018"], "lines": [{ "f": 32, "c": 0, "days": 11 }, { "f": 33, "c": 0.56, "days": 13 }, { "f": 34, "c": 1.11, "days": 15 }, { "f": 35, "c": 1.67, "days": 17 }] },
+    { "id": "T107-d", "pests": "Queensland fruit fly", "fruit": ["Apple", "Citrus", "Kiwi", "Pear"], "source": ["cfr2009", "manual2018"], "lines": [{ "f": 32, "c": 0, "days": 13 }, { "f": 33, "c": 0.56, "days": 14 }, { "f": 34, "c": 1.11, "days": 18 }, { "f": 35, "c": 1.67, "days": 20 }, { "f": 36, "c": 2.22, "days": 22 }] },
+    { "id": "T107-d-1", "pests": "Queensland fruit fly", "origin": "Australia", "fruit": ["Cherry"], "source": ["manual2018"], "lines": [{ "f": 33.8, "c": 1.0, "days": 14 }, { "f": 37.4, "c": 3.0, "days": 15 }] },
+    { "id": "T107-d-2", "pests": "Queensland fruit fly and lesser Queensland fruit fly", "origin": "Australia", "fruit": ["Orange", "Mandarin", "Tangelo", "Tangor"], "source": ["manual2018"], "lines": [{ "f": 32, "c": 0, "days": 13 }, { "f": 33, "c": 0.56, "days": 14 }, { "f": 37.4, "c": 3.0, "days": 16 }] },
+    { "id": "T107-d-3", "pests": "Queensland fruit fly and lesser Queensland fruit fly", "origin": "Australia", "fruit": ["Lemon", "Grapefruit"], "source": ["manual2018"], "lines": [{ "f": 37.4, "c": 3.0, "days": 14 }] },
+    { "id": "T107-e", "pests": "False codling moth, Mediterranean fruit fly and Natal fruit fly", "fruit": ["Apricot", "Citrus", "Grape", "Nectarine", "Peach", "Plum"], "source": ["cfr2009", "manual2018"], "lines": [{ "f": 31, "c": -0.55, "days": 22 }], "extend": { "overF": 31.5, "overC": -0.27, "hours": 8, "voidF": 34, "voidC": 1.11 }, "note": "Starts when all probes read 31 °F or below. Each day or part of a day over 31.5 °F adds a third of a day. Over 34 °F at any time voids the treatment." },
+    { "id": "T107-L", "pests": "Peach fruit fly, Mediterranean fruit fly, Natal fruit fly and Anastrepha fruit flies, except the Mexican fruit fly", "fruit": ["Orange", "Mandarin"], "source": ["manual2018"], "lines": [{ "f": 35, "c": 1.67, "days": 18 }] }
+  ]
+}
