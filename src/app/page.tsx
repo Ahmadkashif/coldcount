@@ -29,7 +29,7 @@ export default function Home() {
         </Hero>
 
         <section className="race"><div className="wrap">
-          <h2>A warm afternoon breaks one count. It may not break them all.</h2>
+          <h2>A warm night breaks one count. It may not break them all.</h2>
           <p className="lead">USDA schedules give more than one way to finish: colder for fewer days, or a little warmer for more. This is the container above on day 8. Someone looking for red numbers would start again at zero. The 36 °F count never stopped.</p>
           <Lanes r={r} arrival={demo.arrival} />
         </div></section>
