@@ -2,14 +2,14 @@ import { voyage } from "../engine/voyage.ts";
 import { findSchedule } from "../engine/rules.ts";
 
 const t = (iso: string) => Date.parse(`${iso}Z`) / 60000;
-/** The made-up container on the website: mandarins, one warm afternoon on day 7, docks on day 20. */
+/** The made-up container on the website: mandarins, one warm night on day 7, docks on day 20. */
 export const demo = {
   schedule: findSchedule("T107-a")!, loaded: t("2026-09-01T06:00"), arrival: t("2026-09-21T08:00"),
   readings: voyage({ start: t("2026-09-01T06:00"), hours: 482, base: [0.4, 0.6, 0.9], warm: [{ probe: 2, at: 156, hours: 13, by: 1.05 }] }),
 };
 
 const from = t("2026-09-01T06:00");
-/** The same trip without the warm afternoon, but the logger was silent for four hours on day 9. */
+/** The same trip without the warm night, but the logger was silent for four hours on day 9. */
 export const quiet = { schedule: demo.schedule, loaded: from, arrival: t("2026-09-19T14:00"), readings: voyage({ start: from, hours: 300, base: [0.3, 0.5, 0.7], gaps: [{ at: 205, hours: 4 }] }) };
 
 /** Three files as carriers and loggers write them. The home page reads them with the same reader the product uses. */
