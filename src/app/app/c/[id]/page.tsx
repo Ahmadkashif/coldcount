@@ -11,12 +11,13 @@ import { decisionText } from "@/product/papers";
 import { CountView, spaced } from "@/product/view";
 import { pageWorkspace } from "@/server/page";
 import { getShare } from "@/server/share";
+import { zoneOf } from "@/server/zone";
 
 export const metadata: Metadata = { title: "Container" };
 export default async function Page({ params }: PageProps<"/app/c/[id]">) {
   const ws = await pageWorkspace(), b = ws.data.find<BoxRow>("box", (await params).id);
   if (!b) notFound();
-  const o = openBox(ws.data, b), papers = ws.data.list<PaperRow>("paper", { where: { box_id: b.id }, desc: true }), loaded = o.readings.length > 0;
+  const o = openBox(ws.data, b), papers = ws.data.list<PaperRow>("paper", { where: { box_id: b.id }, desc: true }), loaded = o.readings.length > 0, made = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: zoneOf(ws).zone });
   const mail = carrierMessage({ number: b.number, vessel: b.vessel, r: o.result, s: o.schedule, from: ws.user.name, days: null });
   return (
     <>
@@ -27,7 +28,7 @@ export default async function Page({ params }: PageProps<"/app/c/[id]">) {
       <CountView o={o} />
       {loaded && <section aria-labelledby="report"><h2 id="report">Report</h2>
         <div className="row"><span className="primary"><Do path={`/api/boxes/${b.id}/papers`} body={{}} then={`/app/c/${b.id}?made=${papers.length + 1}#report`}>Make a report (PDF)</Do></span><a className="button" href={`/api/boxes/${b.id}/hours`} download>Hour list (CSV)</a></div>
-        {papers.length > 0 && <ul className="plainlist">{papers.map((p) => <li key={p.id}><span><a href={`/api/files/${p.file_id}`}>{p.created_at.slice(0, 16).replace("T", " ")} UTC</a><br />{p.headline}</span>{canDelete(ws, b) && <span className="link"><Do path={`/api/papers/${p.id}`} method="DELETE" confirm={`Delete the report of ${p.created_at.slice(0, 16).replace("T", " ")} UTC for ${b.number}?`}>Delete</Do></span>}</li>)}</ul>}
+        {papers.length > 0 && <ul className="plainlist">{papers.map((p) => <li key={p.id}><span><a href={`/api/files/${p.file_id}`}>{made.format(new Date(p.created_at))}</a><br />{p.headline}</span>{canDelete(ws, b) && <span className="link"><Do path={`/api/papers/${p.id}`} method="DELETE" confirm={`Delete the report of ${made.format(new Date(p.created_at))} for ${b.number}?`}>Delete</Do></span>}</li>)}</ul>}
       </section>}
       {loaded && <section aria-labelledby="ask"><h2 id="ask">Message to the carrier</h2><Message subject={mail.subject} text={mail.text} /></section>}
       {loaded && <section aria-labelledby="link"><h2 id="link">Link for the importer or broker</h2><p>They see the count, the chart and the hours. They can&apos;t change anything, and they don&apos;t see your notes.</p>

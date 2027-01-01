@@ -3,11 +3,11 @@ import type { Mark, Reading, Result } from "./count.ts";
 import type { Clash } from "./read.ts";
 import { checked, limits, type Schedule, sources } from "./rules.ts";
 import { thin } from "./thin.ts";
-import { answer, breakAt, dayOf, deg, lineName, markWords, next, span, tone, verdict, when } from "./words.ts";
+import { answer, breakAt, clockSays, dayOf, deg, lineName, markWords, next, span, tone, verdict, when } from "./words.ts";
 
 export type ReportOf = {
   number: string; fruit: string; origin: string; vessel: string; port: string; arrival: number | null; schedule: Schedule; result: Result; readings: Reading[]; clashes: Clash[];
-  ice: (number | null)[]; corrected: boolean; files: string[]; skipped: number; warning: string | null; decision: string; note: string; madeBy: string; madeOn: string; sample: boolean;
+  ice: (number | null)[]; corrected: boolean; files: string[]; clocks: (string | null)[]; skipped: number; warning: string | null; decision: string; note: string; madeBy: string; madeOn: string; sample: boolean;
 };
 const swaps: Record<string, string> = { "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u2026": "...", "\u00a0": " " };
 /** The PDF's built-in fonts hold western letters only. Accents outside them are dropped and anything else becomes a question mark. */
@@ -52,7 +52,7 @@ export async function reportPdf(x: ReportOf): Promise<Uint8Array<ArrayBuffer>> {
   if (x.sample) text("SAMPLE. Made-up container and readings.", { f: bold, color: red });
   text(`Cold treatment count for ${x.number}`, { size: 18, f: bold, gap: 2 });
   text([`${x.fruit} from ${x.origin}`, x.vessel && `on ${x.vessel}`, x.port && `to ${x.port}`].filter(Boolean).join(" "), { gap: 2 });
-  text(`Made ${x.madeOn} by ${x.madeBy}. All times are on the probe file's own clock.`, { size: 9, gap: 10 });
+  text(`Made ${x.madeOn} by ${x.madeBy}. ${clockSays(x.clocks)}`, { size: 9, gap: 10 });
   text(verdict(r, x.schedule), { size: 14, f: bold, color: tone[r.state] === "bad" ? red : ink, gap: 3 });
   text(said.because);
   text("This is a count of the readings against the published rule. It is not a treatment certificate. Only an authorized officer can declare a treatment complete.", { size: 9, gap: 8 });

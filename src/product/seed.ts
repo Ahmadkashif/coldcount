@@ -1,11 +1,12 @@
 import { containerNumber } from "../engine/container.ts";
 import type { Reading } from "../engine/count.ts";
-import { readLog } from "../engine/read.ts";
+import { clockOf, readLog } from "../engine/read.ts";
 import { readText } from "../engine/table.ts";
 import { voyage, type Voyage } from "../engine/voyage.ts";
 import { db } from "../server/db.ts";
 import { saveFile } from "../server/files.ts";
 import type { Scoped } from "../server/scoped.ts";
+import { dayOf, today } from "../server/zone.ts";
 import { type BoxRow, openBox } from "./book.ts";
 import { storeLog } from "./logs.ts";
 import { makePaper } from "./papers.ts";
@@ -32,7 +33,7 @@ const stories: Story[] = [
 export async function seedSample({ id, data }: { id: string; data: Scoped }) {
   const now = Math.floor(Date.now() / 3600_000) * 60, who = "Sample Owner", iso = (t: number) => new Date(t * 60000).toISOString();
   // Added before this month, so the sample leaves the visitor room to add containers of their own.
-  const d = new Date(), before = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 60_000).toISOString();
+  const before = new Date(Date.parse(`${today({ id }).slice(0, 7)}-01T00:00:00Z`) - 15 * 3600_000).toISOString();
   const said = (t: number, action: string, subject: string) => db().prepare("insert into audit (workspace_id, user_id, user_name, action, subject, at) values (?, null, ?, ?, ?, ?)").run(id, who, action, subject, iso(t));
   const events: [number, string, string][] = [];
   for (const s of stories) {
@@ -44,12 +45,12 @@ export async function seedSample({ id, data }: { id: string; data: Scoped }) {
     // The second file starts a day before the first one ends, as carriers' files do.
     const parts = s.split ? [all.filter((r) => r.t <= start + s.split! * 60), all.filter((r) => r.t >= start + (s.split! - 24) * 60)] : [all];
     for (const [i, part] of parts.entries()) {
-      const text = csvOf(part), t = part.at(-1)!.t, name = `${box.number}-probes${parts.length > 1 ? `-${i + 1}` : ""}.csv`;
+      const text = csvOf(part), rows = readText(text), read = readLog(rows), t = part.at(-1)!.t, name = `${box.number}-probes${parts.length > 1 ? `-${i + 1}` : ""}.csv`;
       const file = await saveFile(id, null, { name, bytes: new TextEncoder().encode(text) });
-      storeLog(data, box, readLog(readText(text)), { name, fileId: file.id, by: who, corrected: false, at: iso(t) });
+      storeLog(data, box, read, { name, fileId: file.id, by: who, corrected: false, clock: clockOf(rows, read.match), at: iso(t) });
       events.push([t, "log.loaded", `${name} for ${box.number}`]);
     }
-    if (s.accepted) { const on = now - 1440; data.update("box", box.id, { decision: "accepted", decision_by: "Port officer (made up)", decision_on: iso(on).slice(0, 10), decision_note: "Record checked at the port." }); events.push([on, "box.decided", box.number]); }
+    if (s.accepted) { const on = now - 1440; data.update("box", box.id, { decision: "accepted", decision_by: "Port officer (made up)", decision_on: dayOf({ id }, on * 60_000), decision_note: "Record checked at the port." }); events.push([on, "box.decided", box.number]); }
     if (s.paper) { const at = now - 30; await makePaper({ id, userId: null, data, sample: true }, openBox(data, data.get<BoxRow>("box", box.id)), who, new Date(at * 60000)); events.push([at, "paper.made", box.number]); }
   }
   for (const [t, a, subject] of events.sort((x, y) => x[0] - y[0])) said(t, a, subject);
