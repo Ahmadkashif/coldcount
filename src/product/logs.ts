@@ -34,5 +34,5 @@ export const summary = (x: Read) => ({
   ranges: (x.readings[0]?.p ?? []).map((_, i) => { const v = x.readings.flatMap((r) => (r.p[i] === null ? [] : [r.p[i]!])); return v.length ? { low: Math.min(...v), high: Math.max(...v) } : null; }),
 });
 export type Summary = ReturnType<typeof summary>;
-export const storeLog = (data: Scoped, box: BoxRow, x: Read, o: { name: string; fileId: string | null; by: string; corrected: boolean; at?: string }) =>
-  data.insert<LogRow>("log", { box_id: box.id, file_id: o.fileId, name: o.name, unit: x.match.unit, corrected: o.corrected, names: JSON.stringify(x.match.probes.map((i) => x.headers[i])), readings: pack(x.readings), skipped: JSON.stringify(x.skipped.slice(0, 500)), by_name: o.by, ...(o.at ? { created_at: o.at } : {}) });
+export const storeLog = (data: Scoped, box: BoxRow, x: Read, o: { name: string; fileId: string | null; by: string; corrected: boolean; clock: string; at?: string }) =>
+  data.insert<LogRow>("log", { box_id: box.id, file_id: o.fileId, name: o.name, unit: x.match.unit, corrected: o.corrected, names: JSON.stringify(x.match.probes.map((i) => x.headers[i])), readings: pack(x.readings), skipped: JSON.stringify(x.skipped.slice(0, 500)), by_name: o.by, clock: o.clock, ...(o.at ? { created_at: o.at } : {}) });

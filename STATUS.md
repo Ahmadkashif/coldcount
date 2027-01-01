@@ -3,7 +3,7 @@
 Coldcount, first version. Checked December 31, 2026. Port 5235.
 
 ## Tests
-- Unit and API: 126 passed, 12 files, also from a clean copy with `npm ci`.
+- Unit and API: 159 passed, 18 files.
 - Browser: 18 passed, 9 journeys on laptop and phone.
 - `npm audit`: 0 known problems.
 

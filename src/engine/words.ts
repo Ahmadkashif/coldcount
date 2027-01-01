@@ -30,6 +30,16 @@ export function markWords(m: Mark): string {
   return `${probeNames(m.probes)} moved ${f(m.worst!)} °C in one hour`;
 }
 
+/** Which time zone the readings are in, as far as the probe files say. One entry for each file, empty when it says nothing. */
+export function clockSays(clocks: (string | null)[]): string {
+  const many = clocks.length > 1, said = [...new Set(clocks.filter((c): c is string => !!c))], silent = clocks.filter((c) => !c).length, lead = `All times are as in the probe ${many ? "files" : "file"}`;
+  if (!said.length) return `${lead}. The ${many ? "files don't" : "file doesn't"} say which time zone that is.`;
+  if (said.length > 1 && silent) return `${lead}. Some give different time zones (${said.join(", ")}), and the others don't say, so their hours may not line up.`;
+  if (said.length > 1) return `${lead}. The files give different time zones (${said.join(", ")}), so their hours may not line up.`;
+  if (silent) return `${lead}. Some give them in ${said[0]}, and the others don't say.`;
+  return `${lead}, which ${many ? "give" : "gives"} them in ${said[0]}.`;
+}
+
 export const stateName: Record<State, string> = { nodata: "No readings yet", waiting: "Not started", ontime: "On course", ask: "Officer decides", late: "Too late", complete: "Count complete", completeAsk: "Complete if accepted" };
 export type Tone = "good" | "ask" | "bad" | "quiet";
 export const tone: Record<State, Tone> = { nodata: "quiet", waiting: "ask", ontime: "good", ask: "ask", late: "bad", complete: "good", completeAsk: "ask" };

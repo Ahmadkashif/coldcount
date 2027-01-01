@@ -4,8 +4,8 @@ import { findSchedule, mismatch } from "../engine/rules.ts";
 import type { Scoped } from "../server/scoped.ts";
 
 export type BoxRow = { id: string; created_at: string; updated_at: string; number: string; fruit: string; origin: string; vessel: string; port: string; arrive: string | null; schedule: string; ice: string; note: string; decision: "none" | "accepted" | "rejected"; decision_by: string; decision_on: string | null; decision_note: string; finished_at: string | null };
-export type LogRow = { id: string; created_at: string; box_id: string; file_id: string | null; name: string; unit: "C" | "F"; corrected: number; names: string; readings: string; skipped: string; by_name: string };
-export type PaperRow = { id: string; created_at: string; box_id: string; file_id: string; number: string; headline: string; by_name: string };
+export type LogRow = { id: string; created_at: string; box_id: string; file_id: string | null; name: string; unit: "C" | "F"; corrected: number; names: string; readings: string; skipped: string; by_name: string; clock: string | null };
+export type PaperRow = { id: string; created_at: string; box_id: string; file_id: string; number: string; headline: string; by_name: string; made_on: string };
 
 export const pack = (r: Reading[]) => JSON.stringify(r.map((x) => [x.t, ...x.p]));
 export const unpack = (s: string): Reading[] => (JSON.parse(s) as [number, ...(number | null)[]][]).map(([t, ...p]) => ({ t, p }));

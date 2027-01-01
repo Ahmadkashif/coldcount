@@ -55,6 +55,24 @@ const PROBE = /\b(usda|pulp|pulpa|sonda|probe|prb|cargo|ct)\b|^\s*(usda|probe|so
 const NOT_PROBE = /supply|return|set\s?-?point|ambient|humid|hum\b|%|\bsp\b|\brh\b|suministro|retorno|consigna|alarm|batter|event|calib|voltage|current|co2|o2|defrost/i;
 const DATE = /date|fecha|day|timestamp/i, TIME = /time|hora|hour|timestamp/i;
 
+const UTC = /\b(?:UTC|GMT)(?:\s?([+-])\s?(\d{1,2})(?::?(\d{2}))?(?!\d))?|\bzulu\b/i, NAMED = /\b(?:EST|EDT|CST|CDT|MST|MDT|PST|PDT|CET|CEST|BST)\b/, LOCAL = /\blocal(?: |$|\))|\bhora local\b/i;
+const offset = (sign: string, h: string, m = "00") => (+h || +m ? `UTC${sign}${+h}${+m ? `:${m}` : ""}` : "UTC");
+/** What the words of a heading say about the clock. */
+function clockWords(s: string, timed: boolean): string | null {
+  const u = UTC.exec(s);
+  if (u) return u[1] ? offset(u[1], u[2], u[3]) : "UTC";
+  return timed ? (NAMED.exec(s)?.[0] ?? (LOCAL.test(s) ? "local time" : null)) : null;
+}
+/** The time zone the file gives for its own times, such as "UTC" or "local time", or "UTC-5 and UTC-4" when the clock changed on the way. Empty when it gives none. */
+export function clockOf(raw: string[][], m: Pick<Match, "header" | "date" | "time">): string {
+  const rows = toRows(raw), cols = [m.time, m.date].filter((i): i is number => i !== null), one = (all: (string | null)[]) => { const s = [...new Set(all.filter((x) => x !== null))]; return s.length ? s.join(" and ") : null; };
+  const heads = one(cols.map((i) => clockWords(rows[m.header]?.[i] ?? "", true)));
+  const cells = () => one(rows.slice(m.header + 1).flatMap((r) => cols.map((i) => { const z = /\d:\d{2}(?::\d{2}(?:\.\d+)?)?\s?(?:(Z)\b|([+-])(\d{2}):?(\d{2})(?!\d))/.exec(r[i] ?? ""); return z ? (z[1] ? "UTC" : offset(z[2], z[3], z[4])) : clockWords(r[i] ?? "", false); })));
+  // Above the heading only a line about the readings counts, not the hour at which someone printed the file.
+  const top = () => { const s = [...new Set(rows.slice(0, m.header).map((r) => r.join(" ")).filter((x) => /time ?zone|\bclock\b|\btimes\b/i.test(x)).map((x) => clockWords(x, true)).filter((x) => x !== null))]; return s.length === 1 ? s[0]! : null; };
+  return heads ?? cells() ?? top() ?? "";
+}
+
 /** One line as cells. Reports made for paper have no separators, only wide gaps. */
 export function toRows(rows: string[][]): string[][] {
   if (rows.some((r) => r.filter((c) => c.trim()).length >= 3)) return rows;
