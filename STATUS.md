@@ -1,9 +1,9 @@
 # Status
 
-Coldcount, first version. Checked December 31, 2026. Port 5235.
+Coldcount, first version. Checked January 2, 2027. Port 5235.
 
 ## Tests
-- Unit and API: 159 passed, 18 files.
+- Unit and API: 168 passed, 19 files.
 - Browser: 18 passed, 9 journeys on laptop and phone.
 - `npm audit`: 0 known problems.
 
@@ -50,6 +50,13 @@ Web address, mail server, contact address, Stripe keys and two prices ($149 and 
 
 ## Sample workspace
 Every screen has something in it: seven containers in different states, probe files, three reports to download, and history. `tests/api/sample.test.ts` checks this.
+
+`tests/api/sample-facts.test.ts` holds the sample to what the trade knows:
+- Each fruit and country has the schedule that we read for it, with the source in the test. Peru's grapes and blueberries use T107-a-1 with 15 days. Morocco's mandarins and Italy's kiwis use T107-a. South Africa's plums use T107-e.
+- A ship reaches one port at one time, from one country.
+- The officer decides on a working day, after the last reading. Weekends and federal holidays don't count.
+
+The pairs of fruit and country come from the 2009 print of the rule and an APHIS bulletin of March 13, 2018. Someone should compare them with the manual in force, like the schedules.
 
 ## Share links
 A link shows one container's count, chart and hours to an importer or broker. It hides notes and can be switched off. Sample containers can't be shared.
